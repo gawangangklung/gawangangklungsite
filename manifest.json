@@ -1,0 +1,17 @@
+{
+  "name": "Partads — Aplikasi Penulisan Partitur Angklung",
+  "short_name": "Partads",
+  "description": "Aplikasi Penulisan Partitur Angklung.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#071326",
+  "theme_color": "#071326",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

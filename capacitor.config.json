@@ -1,0 +1,9 @@
+{
+  "appId": "com.partads.notasiangka",
+  "appName": "Partads",
+  "webDir": "web",
+  "server": {
+    "iosScheme": "capacitor",
+    "hostname": "localhost"
+  }
+}

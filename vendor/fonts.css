@@ -1,0 +1,23 @@
+@font-face {
+    font-family: 'Cormorant Garamond';
+    font-style: normal;
+    font-weight: 600 700;
+    font-display: swap;
+    src: url('./fonts/CormorantGaramond.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('./fonts/Inter.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url('./fonts/JetBrainsMono.ttf') format('truetype');
+}
