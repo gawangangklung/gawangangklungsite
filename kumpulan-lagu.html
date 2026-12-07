@@ -374,6 +374,7 @@
     const loadSongButton = document.getElementById("loadSongButton");
     const loadStatus = document.getElementById("loadStatus");
     const loadAllButton = document.getElementById("loadAllButton");
+    const webLibraryIndexPath = "./kumpulan%20lagu/song-library.json";
     let songs = [];
     let selectedSong = null;
 
@@ -434,16 +435,52 @@
       });
     }
 
-    async function loadLibrary() {
-      if (!window.electronAPI || typeof window.electronAPI.getSongLibrary !== "function") {
-        libraryStatus.textContent = "Katalog lagu tersedia saat dibuka dari aplikasi Galung Suite.";
-        libraryStatus.classList.add("error");
-        songCount.textContent = "Tidak tersedia";
-        return;
-      }
+    function normalizeWebSong(entry) {
+      const midiPath = typeof entry?.midiPath === "string" ? entry.midiPath : "";
+      const audioPath = typeof entry?.audioPath === "string" ? entry.audioPath : "";
+      const midiName = entry?.midiName || (midiPath ? decodeURIComponent(midiPath.split("/").pop() || "") : "");
+      const audioName = entry?.audioName || (audioPath ? decodeURIComponent(audioPath.split("/").pop() || "") : "");
+      const title = entry?.title || (midiName ? midiName.replace(/\.(mid|midi)$/i, "") : "");
+      return {
+        title,
+        midiName,
+        audioName,
+        midiPath,
+        audioPath
+      };
+    }
 
+    function hasWebPath(song) {
+      return !!(song && typeof song.midiPath === "string" && song.midiPath);
+    }
+
+    async function resolvePlayerPage() {
+      const target = playerTarget.value;
       try {
-        songs = await window.electronAPI.getSongLibrary();
+        const response = await fetch(`./${target}`, { method: "HEAD", cache: "no-store" });
+        if (response.ok) return target;
+      } catch (error) {
+      }
+      loadStatus.textContent = `Player ${target} tidak ditemukan, dialihkan ke galungpadaeng.html.`;
+      return "galungpadaeng.html";
+    }
+
+    async function loadLibrary() {
+      try {
+        if (window.electronAPI && typeof window.electronAPI.getSongLibrary === "function") {
+          songs = await window.electronAPI.getSongLibrary();
+        } else {
+          const response = await fetch(webLibraryIndexPath, { cache: "no-store" });
+          if (!response.ok) {
+            throw new Error(`Indeks lagu tidak ditemukan (${response.status}).`);
+          }
+          const payload = await response.json();
+          if (!Array.isArray(payload)) {
+            throw new Error("Format indeks lagu tidak valid.");
+          }
+          songs = payload.map(normalizeWebSong).filter(song => song.title && song.midiPath);
+        }
+
         if (!songs.length) {
           libraryStatus.textContent = "Belum ada file MIDI di folder kumpulan lagu.";
           songCount.textContent = "0 lagu";
@@ -458,19 +495,30 @@
     }
 
     songSearch.addEventListener("input", renderSongs);
-    loadSongButton.addEventListener("click", () => {
+    loadSongButton.addEventListener("click", async () => {
       if (!selectedSong) return;
-      const query = new URLSearchParams({ librarySong: selectedSong.title });
+      const query = hasWebPath(selectedSong)
+        ? new URLSearchParams({
+            title: selectedSong.title,
+            midi: selectedSong.midiPath,
+            ...(selectedSong.audioPath ? { audio: selectedSong.audioPath } : {})
+          })
+        : new URLSearchParams({ librarySong: selectedSong.title });
+      const destination = await resolvePlayerPage();
       loadSongButton.disabled = true;
       loadSongButton.textContent = "Memuat lagu...";
       loadStatus.textContent = "Membuka player dan memuat pasangan file.";
-      window.location.href = `./${playerTarget.value}?${query.toString()}`;
+      window.location.href = `./${destination}?${query.toString()}`;
     });
 
-    loadAllButton.addEventListener("click", () => {
+    loadAllButton.addEventListener("click", async () => {
       loadAllButton.disabled = true;
       loadAllButton.textContent = "Memuat playlist...";
-      window.location.href = `./${playerTarget.value}?libraryAll=1`;
+      const query = songs.some(hasWebPath)
+        ? new URLSearchParams({ libraryAll: "1", libraryIndex: webLibraryIndexPath })
+        : new URLSearchParams({ libraryAll: "1" });
+      const destination = await resolvePlayerPage();
+      window.location.href = `./${destination}?${query.toString()}`;
     });
 
     loadLibrary();

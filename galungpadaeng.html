@@ -2693,29 +2693,108 @@ function rebuildNoteRectsFromTrack(trackOrTracks) {
       return null;
     }
 
+    function decodePathFileName(filePath, fallbackName) {
+      try {
+        const parsed = new URL(filePath, window.location.href);
+        const lastSegment = parsed.pathname.split("/").pop() || "";
+        return decodeURIComponent(lastSegment) || fallbackName;
+      } catch (error) {
+        const lastSegment = String(filePath || "").split("/").pop() || "";
+        return decodeURIComponent(lastSegment) || fallbackName;
+      }
+    }
+
+    function inferMimeType(fileName, preferredType) {
+      if (preferredType) return preferredType;
+      const lower = String(fileName || "").toLowerCase();
+      if (lower.endsWith(".mid") || lower.endsWith(".midi")) return "audio/midi";
+      if (lower.endsWith(".m4a")) return "audio/mp4";
+      if (lower.endsWith(".mp3")) return "audio/mpeg";
+      if (lower.endsWith(".wav")) return "audio/wav";
+      return "application/octet-stream";
+    }
+
+    async function fetchAsFile(filePath, fallbackName, preferredType) {
+      const response = await fetch(filePath, { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`Gagal memuat ${filePath} (${response.status}).`);
+      }
+      const blob = await response.blob();
+      const fileName = decodePathFileName(filePath, fallbackName);
+      const fileType = inferMimeType(fileName, preferredType || blob.type);
+      return new File([blob], fileName, { type: fileType });
+    }
+
+    async function fetchWebLibraryIndex(indexPath) {
+      const response = await fetch(indexPath, { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`Indeks lagu tidak ditemukan (${response.status}).`);
+      }
+      const payload = await response.json();
+      if (!Array.isArray(payload)) {
+        throw new Error("Format indeks lagu tidak valid.");
+      }
+      return payload
+        .map((entry) => ({
+          title: entry?.title || "",
+          midiPath: entry?.midiPath || "",
+          audioPath: entry?.audioPath || "",
+          midiName: entry?.midiName || "",
+          audioName: entry?.audioName || ""
+        }))
+        .filter((entry) => entry.midiPath);
+    }
+
     async function importLibrarySongFromQuery() {
       const params = new URLSearchParams(window.location.search);
       const songTitle = params.get("librarySong");
       const loadAll = params.get("libraryAll") === "1";
-      if (!songTitle && !loadAll) return;
-      if (!window.electronAPI || typeof window.electronAPI.getLibrarySong !== "function") {
-        alert("Kumpulan lagu hanya dapat dimuat dari aplikasi Galung Suite.");
-        return;
-      }
+      const midiPath = params.get("midi");
+      const audioPath = params.get("audio");
+      const title = params.get("title") || songTitle || "Lagu";
+      const libraryIndex = params.get("libraryIndex") || "./kumpulan%20lagu/song-library.json";
+      if (!songTitle && !loadAll && !midiPath) return;
 
       try {
-        const titles = loadAll
-          ? (await window.electronAPI.getSongLibrary()).map(s => s.title)
-          : [songTitle];
         const items = [];
-        for (const title of titles) {
-          const song = await window.electronAPI.getLibrarySong(title);
-          const midiFile = new File([song.midiData], song.midiName, { type: "audio/midi" });
+
+        if (window.electronAPI && typeof window.electronAPI.getLibrarySong === "function") {
+          const titles = loadAll
+            ? (await window.electronAPI.getSongLibrary()).map(s => s.title)
+            : [songTitle];
+          for (const titleItem of titles) {
+            const song = await window.electronAPI.getLibrarySong(titleItem);
+            const midiFile = new File([song.midiData], song.midiName, { type: "audio/midi" });
+            items.push(await createPlaylistItem(midiFile, "midi"));
+            if (song.audioData) {
+              const audioFile = new File([song.audioData], song.audioName, { type: song.audioType });
+              items.push(await createPlaylistItem(audioFile, "audio"));
+            }
+          }
+        } else if (loadAll) {
+          const songs = await fetchWebLibraryIndex(libraryIndex);
+          for (const song of songs) {
+            const midiFile = await fetchAsFile(song.midiPath, song.midiName || `${song.title || "Lagu"}.mid`, "audio/midi");
+            items.push(await createPlaylistItem(midiFile, "midi"));
+            if (song.audioPath) {
+              const audioFile = await fetchAsFile(song.audioPath, song.audioName || `${song.title || "Lagu"}.m4a");
+              items.push(await createPlaylistItem(audioFile, "audio"));
+            }
+          }
+        } else if (midiPath) {
+          const midiFile = await fetchAsFile(midiPath, `${title}.mid`, "audio/midi");
           items.push(await createPlaylistItem(midiFile, "midi"));
-          if (song.audioData) {
-            const audioFile = new File([song.audioData], song.audioName, { type: song.audioType });
+          if (audioPath) {
+            const audioFile = await fetchAsFile(audioPath, `${title}.m4a`);
             items.push(await createPlaylistItem(audioFile, "audio"));
           }
+        } else {
+          alert("Kumpulan lagu hanya dapat dimuat dari aplikasi Galung Suite.");
+          return;
+        }
+
+        if (!items.length) {
+          throw new Error("Tidak ada file yang dapat dimuat ke playlist.");
         }
         addPlaylistItems(items);
         selectPlaylistItem(1);
