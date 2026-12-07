@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kumpulan Lagu - Galung Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #101b2a;
+      --panel: rgba(255, 255, 255, 0.075);
+      --panel-strong: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #eef1f4;
+      --muted: #aab4c2;
+      --gold: #d4b483;
+      --gold-bright: #edcf9b;
+      --teal: #5ea99e;
+      --danger: #ef9d8f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 22px 34px;
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(94, 169, 158, 0.18), transparent 34%),
+        radial-gradient(ellipse at 92% 88%, rgba(212, 180, 131, 0.12), transparent 30%),
+        linear-gradient(145deg, #0e2630, var(--bg) 48%, #202a3a);
+    }
+
+    button, input, select { font: inherit; }
+
+    .page { width: min(1120px, 100%); margin: 0 auto; }
+
+    .topbar {
+      min-height: 42px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 160ms ease;
+    }
+
+    .back-link:hover { color: var(--gold-bright); }
+
+    .wordmark {
+      color: var(--gold-bright);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .intro { margin: 0 0 28px; animation: arrive 420ms ease both; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--teal);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #f3e7d0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 0.98;
+    }
+
+    .library-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.8fr);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(9, 19, 31, 0.42);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      animation: arrive 520ms 80ms ease both;
+    }
+
+    .library-list { min-width: 0; padding: 25px 28px 20px; }
+
+    .list-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 17px;
+    }
+
+    h2 { margin: 0; font-size: 1.08rem; font-weight: 600; }
+
+    .count { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+
+    .search {
+      width: 100%;
+      height: 42px;
+      margin-bottom: 12px;
+      padding: 0 13px;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .search:focus, select:focus { border-color: var(--gold); }
+    .search::placeholder { color: #8793a3; }
+
+    .song-list { min-height: 200px; }
+
+    .song-row {
+      width: 100%;
+      min-height: 68px;
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 13px;
+      padding: 10px 12px;
+      color: var(--text);
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      background: transparent;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .song-row:hover { background: rgba(255, 255, 255, 0.055); }
+
+    .song-row[aria-pressed="true"] {
+      background: linear-gradient(90deg, rgba(212, 180, 131, 0.16), rgba(212, 180, 131, 0.025));
+      box-shadow: inset 3px 0 var(--gold);
+    }
+
+    .song-index {
+      color: var(--gold);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.4rem;
+      text-align: center;
+    }
+
+    .song-title {
+      overflow: hidden;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .song-files { display: flex; gap: 6px; }
+
+    .format {
+      padding: 4px 6px;
+      color: #c4d4cf;
+      border: 1px solid rgba(94, 169, 158, 0.3);
+      border-radius: 4px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .format.audio {
+      color: #e4c99d;
+      border-color: rgba(212, 180, 131, 0.3);
+    }
+
+    .message {
+      margin: 16px 4px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .message.error { color: var(--danger); }
+
+    .selection-panel {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 28px 26px;
+      border-left: 1px solid var(--border);
+      background: var(--panel);
+    }
+
+    .selection-kicker {
+      margin: 0 0 16px;
+      color: var(--teal);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .record-number {
+      color: rgba(212, 180, 131, 0.72);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 3.8rem;
+      line-height: 0.9;
+    }
+
+    .selected-title {
+      min-height: 58px;
+      margin: 12px 0 20px;
+      overflow-wrap: anywhere;
+      color: #f4e8d3;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.8rem;
+      line-height: 1.05;
+    }
+
+    .file-pair {
+      display: grid;
+      gap: 0;
+      margin: 0 0 25px;
+      border-top: 1px solid var(--border);
+    }
+
+    .file-pair div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.79rem;
+    }
+
+    .file-pair dt { color: var(--muted); }
+    .file-pair dd { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    label {
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    select {
+      width: 100%;
+      height: 44px;
+      padding: 0 10px;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      outline: none;
+      background: #172536;
+    }
+
+    .load-button {
+      min-height: 46px;
+      margin-top: 13px;
+      padding: 10px 14px;
+      color: #19212a;
+      border: 0;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #e3c38d, #c9a46a);
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 160ms ease, transform 160ms ease;
+    }
+
+    .load-button:not(:disabled):hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .load-button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .load-status {
+      min-height: 20px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .footer {
+      padding-top: 18px;
+      color: var(--muted);
+      font-size: 0.77rem;
+      text-align: right;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 18px 14px 24px; }
+      .topbar { margin-bottom: 32px; }
+      h1 { font-size: 2.65rem; }
+      .library-layout { grid-template-columns: 1fr; }
+      .library-list { padding: 21px 17px 16px; }
+      .selection-panel { border-top: 1px solid var(--border); border-left: 0; padding: 22px 18px; }
+      .song-row { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 9px; padding-right: 5px; padding-left: 5px; }
+      .song-title { font-size: 0.87rem; }
+      .format { padding: 4px; font-size: 0.59rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="topbar" aria-label="Navigasi">
+      <a class="back-link" href="./index.html">&#8592; Menu utama</a>
+      <span class="wordmark">GALUNG SUITE</span>
+    </nav>
+
+    <header class="intro">
+      <p class="eyebrow">Koleksi lokal</p>
+      <h1>Kumpulan Lagu</h1>
+    </header>
+
+    <section class="library-layout" aria-label="Katalog lagu">
+      <div class="library-list">
+        <div class="list-heading">
+          <h2>Daftar lagu</h2>
+          <span class="count" id="songCount">Memuat...</span>
+        </div>
+        <input class="search" id="songSearch" type="search" placeholder="Cari judul lagu" aria-label="Cari judul lagu" autocomplete="off" />
+        <p class="message" id="libraryStatus" role="status" aria-live="polite">Memuat koleksi...</p>
+        <div class="song-list" id="songList"></div>
+      </div>
+
+      <aside class="selection-panel" aria-labelledby="selectedTitle">
+        <p class="selection-kicker">Pilihan lagu</p>
+        <div class="record-number" id="recordNumber">--</div>
+        <h2 class="selected-title" id="selectedTitle">Pilih lagu</h2>
+        <dl class="file-pair">
+          <div><dt>MIDI</dt><dd id="midiName">--</dd></div>
+          <div><dt>Audio</dt><dd id="audioName">--</dd></div>
+        </dl>
+        <label for="playerTarget">Buka di player</label>
+        <select id="playerTarget">
+          <option value="galungpadaeng.html">GALUNG Player</option>
+          <option value="galungonc.html">GALUNG ONC Player</option>
+          <option value="galungsarinande.html">GALUNG Sarinande Player</option>
+        </select>
+        <button class="load-button" id="loadSongButton" type="button" disabled>Muat lagu ke player</button>
+        <button class="load-button" id="loadAllButton" type="button" disabled>Muat semua lagu ke playlist</button>
+        <p class="load-status" id="loadStatus" role="status" aria-live="polite"></p>
+      </aside>
+    </section>
+
+    <footer class="footer">Design creator: Ardian Sumarwan</footer>
+  </main>
+
+  <script>
+    const songList = document.getElementById("songList");
+    const songCount = document.getElementById("songCount");
+    const libraryStatus = document.getElementById("libraryStatus");
+    const songSearch = document.getElementById("songSearch");
+    const selectedTitle = document.getElementById("selectedTitle");
+    const recordNumber = document.getElementById("recordNumber");
+    const midiName = document.getElementById("midiName");
+    const audioName = document.getElementById("audioName");
+    const playerTarget = document.getElementById("playerTarget");
+    const loadSongButton = document.getElementById("loadSongButton");
+    const loadStatus = document.getElementById("loadStatus");
+    const loadAllButton = document.getElementById("loadAllButton");
+    let songs = [];
+    let selectedSong = null;
+
+    function updateSelection(song) {
+      selectedSong = song;
+      selectedTitle.textContent = song ? song.title : "Pilih lagu";
+      recordNumber.textContent = song ? String(songs.indexOf(song) + 1).padStart(2, "0") : "--";
+      midiName.textContent = song ? song.midiName : "--";
+      audioName.textContent = song && song.audioName ? song.audioName : "--";
+      loadSongButton.disabled = !song;
+      loadAllButton.disabled = !songs.length;
+      loadStatus.textContent = "";
+      renderSongs();
+    }
+
+    function renderSongs() {
+      const query = songSearch.value.trim().toLocaleLowerCase("id");
+      const visibleSongs = songs.filter(song => song.title.toLocaleLowerCase("id").includes(query));
+      songList.replaceChildren();
+      songCount.textContent = `${visibleSongs.length} lagu`;
+
+      if (!visibleSongs.length && songs.length) {
+        libraryStatus.textContent = "Tidak ada judul yang cocok.";
+        libraryStatus.hidden = false;
+        return;
+      }
+      libraryStatus.hidden = true;
+
+      visibleSongs.forEach(song => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "song-row";
+        button.setAttribute("aria-pressed", String(song === selectedSong));
+
+        const index = document.createElement("span");
+        index.className = "song-index";
+        index.textContent = String(songs.indexOf(song) + 1).padStart(2, "0");
+
+        const title = document.createElement("span");
+        title.className = "song-title";
+        title.textContent = song.title;
+
+        const formats = document.createElement("span");
+        formats.className = "song-files";
+        const midiFormat = document.createElement("span");
+        midiFormat.className = "format";
+        midiFormat.textContent = "MIDI";
+        const audioFormat = document.createElement("span");
+        audioFormat.className = "format audio";
+        formats.append(midiFormat);
+        if (song.audioName) {
+          audioFormat.textContent = song.audioName.split(".").pop().toUpperCase();
+          formats.append(audioFormat);
+        }
+        button.append(index, title, formats);
+        button.addEventListener("click", () => updateSelection(song));
+        songList.append(button);
+      });
+    }
+
+    async function loadLibrary() {
+      if (!window.electronAPI || typeof window.electronAPI.getSongLibrary !== "function") {
+        libraryStatus.textContent = "Katalog lagu tersedia saat dibuka dari aplikasi Galung Suite.";
+        libraryStatus.classList.add("error");
+        songCount.textContent = "Tidak tersedia";
+        return;
+      }
+
+      try {
+        songs = await window.electronAPI.getSongLibrary();
+        if (!songs.length) {
+          libraryStatus.textContent = "Belum ada file MIDI di folder kumpulan lagu.";
+          songCount.textContent = "0 lagu";
+          return;
+        }
+        updateSelection(songs[0]);
+      } catch (error) {
+        libraryStatus.textContent = `Koleksi tidak dapat dibaca: ${error.message || error}`;
+        libraryStatus.classList.add("error");
+        songCount.textContent = "Gagal memuat";
+      }
+    }
+
+    songSearch.addEventListener("input", renderSongs);
+    loadSongButton.addEventListener("click", () => {
+      if (!selectedSong) return;
+      const query = new URLSearchParams({ librarySong: selectedSong.title });
+      loadSongButton.disabled = true;
+      loadSongButton.textContent = "Memuat lagu...";
+      loadStatus.textContent = "Membuka player dan memuat pasangan file.";
+      window.location.href = `./${playerTarget.value}?${query.toString()}`;
+    });
+
+    loadAllButton.addEventListener("click", () => {
+      loadAllButton.disabled = true;
+      loadAllButton.textContent = "Memuat playlist...";
+      window.location.href = `./${playerTarget.value}?libraryAll=1`;
+    });
+
+    loadLibrary();
+  </script>
+</body>
+</html>
