@@ -167,7 +167,7 @@
 
     .nav-links {
       display: flex;
-      gap: 25px;
+      gap: 22px;
       align-items: center;
     }
 
@@ -311,7 +311,7 @@
       padding: 14px 21px;
       font-size: 0.94rem;
       font-weight: 800;
-      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .button:hover {
@@ -328,6 +328,12 @@
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: var(--white);
+    }
+
+    .button-teal {
+      background: var(--teal);
+      color: var(--navy);
+      box-shadow: 0 12px 24px rgba(31, 199, 182, 0.22);
     }
 
     .hero-note {
@@ -552,6 +558,155 @@
     .chip-icon {
       margin-right: 7px;
       color: var(--gold);
+    }
+
+    /* Apps / Portal Section */
+    .apps-section {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(31, 199, 182, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(247, 183, 51, 0.12), transparent 35%),
+        linear-gradient(180deg, #061321 0%, #092038 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .apps-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 52px;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .app-portal-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px;
+      border-radius: 28px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.085),
+        rgba(255, 255, 255, 0.025)
+      );
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .app-portal-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(247, 183, 51, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .app-portal-card.card-partads:hover {
+      border-color: rgba(31, 199, 182, 0.55);
+    }
+
+    .app-portal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .app-portal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge-gold {
+      background: rgba(247, 183, 51, 0.15);
+      color: var(--gold-soft);
+      border: 1px solid rgba(247, 183, 51, 0.32);
+    }
+
+    .badge-teal {
+      background: rgba(31, 199, 182, 0.15);
+      color: #6df2e4;
+      border: 1px solid rgba(31, 199, 182, 0.32);
+    }
+
+    .app-portal-icon {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      font-size: 1.55rem;
+    }
+
+    .icon-gold {
+      background: rgba(247, 183, 51, 0.16);
+      color: var(--gold);
+    }
+
+    .icon-teal {
+      background: rgba(31, 199, 182, 0.16);
+      color: var(--teal);
+    }
+
+    .app-portal-card h3 {
+      color: var(--white);
+      font-size: 1.65rem;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .app-portal-card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+
+    .app-portal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .app-portal-tags span {
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #cfe0ec;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .app-portal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .app-file-hint {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     /* Intro */
@@ -978,8 +1133,8 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.4fr 0.8fr 0.8fr;
-      gap: 45px;
+      grid-template-columns: 1.3fr 0.8fr 0.9fr 0.8fr;
+      gap: 40px;
       padding-bottom: 48px;
     }
 
@@ -1016,7 +1171,7 @@
     }
 
     /* Responsive */
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .nav-links {
         display: none;
         position: absolute;
@@ -1046,7 +1201,8 @@
       .hero-grid,
       .intro-grid,
       .how-grid,
-      .founder-grid {
+      .founder-grid,
+      .apps-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1073,6 +1229,7 @@
       }
 
       .features-head,
+      .apps-head,
       .cta-wrap {
         align-items: start;
         flex-direction: column;
@@ -1116,6 +1273,19 @@
         grid-template-columns: 1fr;
       }
 
+      .app-portal-card {
+        padding: 26px;
+      }
+
+      .app-portal-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .app-portal-footer .button {
+        width: 100%;
+      }
+
       .stat-item,
       .stat-item:nth-child(2) {
         border-right: none;
@@ -1154,6 +1324,7 @@
       </a>
 
       <nav class="nav-links" id="navLinks">
+        <a href="#aplikasi" data-i18n="nav.apps">Aplikasi</a>
         <a href="#tentang" data-i18n="nav.about">Tentang GALUNG</a>
         <a href="#fitur" data-i18n="nav.features">Keunggulan</a>
         <a href="#cara-kerja" data-i18n="nav.how">Cara Kerja</a>
@@ -1195,11 +1366,11 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#tentang" class="button button-primary">
-              <span data-i18n="hero.explore">Kenali GALUNG <span>→</span></span>
+            <a href="#aplikasi" class="button button-primary">
+              <span data-i18n="hero.launchApps">Buka Aplikasi GALUNG <span>→</span></span>
             </a>
-            <a href="#cara-kerja" class="button button-secondary">
-              <span data-i18n="hero.steps">Lihat Cara Kerja <span>▶</span></span>
+            <a href="#tentang" class="button button-secondary">
+              <span data-i18n="hero.explore">Kenali GALUNG</span>
             </a>
           </div>
 
@@ -1263,6 +1434,82 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aplikasi & Perangkat -->
+    <section class="section apps-section" id="aplikasi">
+      <div class="container">
+        <div class="apps-head">
+          <div>
+            <div class="section-label" data-i18n="apps.label">Ekosistem Digital</div>
+            <h2 class="section-title" data-i18n="apps.title">
+              Aplikasi Interaktif GALUNG
+            </h2>
+          </div>
+
+          <p class="section-description" data-i18n="apps.description">
+            Pilih aplikasi pembelajaran visual untuk berlatih memainkan angklung secara sinkron atau menyusun partitur lagu menggunakan notasi angka.
+          </p>
+        </div>
+
+        <div class="apps-grid">
+          <!-- Aplikasi 1: Galung Padaeng -->
+          <article class="app-portal-card">
+            <div>
+              <div class="app-portal-top">
+                <span class="app-portal-badge badge-gold" data-i18n="apps.padaengBadge">● Visual Player</span>
+                <div class="app-portal-icon icon-gold">▮▯</div>
+              </div>
+
+              <h3 data-i18n="apps.padaengTitle">GALUNG Padaeng</h3>
+              <p data-i18n="apps.padaengDesc">
+                Aplikasi jatuhan balok warna (falling blocks) interaktif yang memandu peserta memainkan angklung tangga nada diatonis secara tepat waktu dan sinkron.
+              </p>
+
+              <div class="app-portal-tags">
+                <span data-i18n="apps.padaengTag1">Jatuhan Balok Warna</span>
+                <span data-i18n="apps.padaengTag2">Isyarat Tempo Visual</span>
+                <span data-i18n="apps.padaengTag3">Angklung Padaeng</span>
+              </div>
+            </div>
+
+            <div class="app-portal-footer">
+              <span class="app-file-hint">galungpadaeng.html</span>
+              <a href="galungpadaeng.html" class="button button-primary">
+                <span data-i18n="apps.padaengBtn">Buka Aplikasi <span>→</span></span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Aplikasi 2: Partads (Notasi Angka) -->
+          <article class="app-portal-card card-partads">
+            <div>
+              <div class="app-portal-top">
+                <span class="app-portal-badge badge-teal" data-i18n="apps.partadsBadge">✦ Editor Partitur</span>
+                <div class="app-portal-icon icon-teal">✎</div>
+              </div>
+
+              <h3 data-i18n="apps.partadsTitle">Partads — Notasi Angka</h3>
+              <p data-i18n="apps.partadsDesc">
+                Aplikasi penyusun dan penulis partitur musik berbasis notasi angka untuk memudahkan guru, pelatih, dan arranger menyiapkan materi lagu angklung.
+              </p>
+
+              <div class="app-portal-tags">
+                <span data-i18n="apps.partadsTag1">Tulis Notasi Angka</span>
+                <span data-i18n="apps.partadsTag2">Aransemen Lagu</span>
+                <span data-i18n="apps.partadsTag3">Materi Latihan</span>
+              </div>
+            </div>
+
+            <div class="app-portal-footer">
+              <span class="app-file-hint">notasiangka.html</span>
+              <a href="notasiangka.html" class="button button-teal">
+                <span data-i18n="apps.partadsBtn">Buka Partads <span>→</span></span>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1614,7 +1861,7 @@
             </div>
           </a>
 
-          <p class="footer-text" style="margin-top: 17px; max-width: 380px;" data-i18n="footer.description">
+          <p class="footer-text" style="margin-top: 17px; max-width: 360px;" data-i18n="footer.description">
             Inovasi pembelajaran angklung berbasis visual untuk memperluas
             akses musik, kolaborasi, dan pelestarian budaya Indonesia.
           </p>
@@ -1623,10 +1870,19 @@
         <div>
           <h3 class="footer-title" data-i18n="footer.navigation">Navigasi</h3>
           <div class="footer-links">
+            <a href="#aplikasi" data-i18n="nav.apps">Aplikasi</a>
             <a href="#tentang" data-i18n="nav.about">Tentang GALUNG</a>
             <a href="#fitur" data-i18n="nav.features">Keunggulan</a>
             <a href="#cara-kerja" data-i18n="nav.how">Cara Kerja</a>
             <a href="#pencipta" data-i18n="nav.founder">Pencipta</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-title" data-i18n="footer.apps">Aplikasi Web</h3>
+          <div class="footer-links">
+            <a href="galungpadaeng.html" data-i18n="apps.padaengTitle">GALUNG Padaeng</a>
+            <a href="notasiangka.html" data-i18n="apps.partadsTitle">Partads — Notasi Angka</a>
           </div>
         </div>
 
@@ -1669,6 +1925,7 @@
       "language.label": ["Pilih bahasa", "Choose language", "言語を選択"],
       "menu.open": ["Buka menu", "Open menu", "メニューを開く"],
       "menu.close": ["Tutup menu", "Close menu", "メニューを閉じる"],
+      "nav.apps": ["Aplikasi", "Apps", "アプリ"],
       "nav.about": ["Tentang GALUNG", "About GALUNG", "GALUNGについて"],
       "nav.features": ["Keunggulan", "Features", "特長"],
       "nav.how": ["Cara Kerja", "How It Works", "使い方"],
@@ -1677,8 +1934,8 @@
       "hero.badge": ["Inovasi Musik Tradisional yang Inklusif", "Inclusive Traditional Music Innovation", "伝統音楽をインクルーシブに楽しむ取り組み"],
       "hero.title": ["Musik angklung <span>untuk semua.</span>", "Angklung music <span>for everyone.</span>", "アンクルンの音楽を<span>すべての人へ。</span>"],
       "hero.description": ["GALUNG atau <strong>Gawang Angklung</strong> adalah pendekatan pembelajaran musik berbasis visual yang membuka ruang partisipasi bermain angklung bagi Teman Tuli dan masyarakat luas.", "GALUNG, or the <strong>Angklung Frame</strong>, is a visual-based music learning approach that makes playing angklung more accessible to Deaf people and the wider community.", "GALUNG（<strong>アンクルン・フレーム</strong>）は、視覚を活用した音楽学習の方法です。ろう者をはじめ、より多くの人がアンクルン演奏に参加できる機会を広げます。"],
-      "hero.explore": ["Kenali GALUNG <span>→</span>", "Discover GALUNG <span>→</span>", "GALUNGを知る <span>→</span>"],
-      "hero.steps": ["Lihat Cara Kerja <span>▶</span>", "See How It Works <span>▶</span>", "使い方を見る <span>▶</span>"],
+      "hero.launchApps": ["Buka Aplikasi GALUNG <span>→</span>", "Open GALUNG Apps <span>→</span>", "GALUNGアプリを開く <span>→</span>"],
+      "hero.explore": ["Kenali GALUNG", "Discover GALUNG", "GALUNGを知る"],
       "hero.note": ["Menghubungkan <strong>visual, ritme, getaran, dan kolaborasi</strong> dalam pengalaman musik yang setara.", "Bringing <strong>visual cues, rhythm, vibration, and collaboration</strong> together in an inclusive musical experience.", "<strong>視覚的な合図、リズム、振動、そして協働</strong>をつなぎ、誰もが参加できる音楽体験をつくります。"],
       "hero.visual": ["Ilustrasi aplikasi GALUNG", "GALUNG app illustration", "GALUNGアプリのイメージ"],
       "hero.chipSync": ["Isyarat visual sinkron", "Synchronized visual cues", "同期する視覚的な合図"],
@@ -1688,6 +1945,23 @@
       "hero.demoSong": ["Belajar Ritme Bersama", "Learning Rhythm Together", "みんなでリズムを学ぶ"],
       "hero.demoFollow": ["Ikuti warna dan waktu", "Follow the colors and timing", "色とタイミングに合わせる"],
       "hero.demoTempo": ["Tempo: 90 BPM", "Tempo: 90 BPM", "テンポ：90 BPM"],
+      "apps.label": ["Ekosistem Digital", "Digital Ecosystem", "デジタルツール"],
+      "apps.title": ["Aplikasi Interaktif GALUNG", "GALUNG Interactive Applications", "GALUNG インタラクティブ・アプリ"],
+      "apps.description": ["Pilih aplikasi pembelajaran visual untuk berlatih memainkan angklung secara sinkron atau menyusun partitur lagu menggunakan notasi angka.", "Choose a visual learning app to practice playing angklung in sync or compose musical scores using numbered notation.", "同期演奏を練習する視覚学習アプリや、数字譜で楽譜を作成するエディタを選択してご利用いただけます。"],
+      "apps.padaengBadge": ["● Visual Player", "● Visual Player", "● ビジュアルプレイヤー"],
+      "apps.padaengTitle": ["GALUNG Padaeng", "GALUNG Padaeng", "GALUNG パダエン"],
+      "apps.padaengDesc": ["Aplikasi jatuhan balok warna (falling blocks) interaktif yang memandu peserta memainkan angklung tangga nada diatonis secara tepat waktu dan sinkron.", "An interactive falling color blocks application that guides participants to play diatonic angklung accurately and in sync.", "色付きのブロックが落ちてくるインタラクティブなアプリで、ダイアトニック音階のアンクルンを正確なタイミングで演奏できるよう導きます。"],
+      "apps.padaengTag1": ["Jatuhan Balok Warna", "Falling Color Blocks", "カラーブロック落下"],
+      "apps.padaengTag2": ["Isyarat Tempo Visual", "Visual Tempo Cues", "視覚的なテンポ合図"],
+      "apps.padaengTag3": ["Angklung Padaeng", "Angklung Padaeng", "パダエン・アンクルン"],
+      "apps.padaengBtn": ["Buka Aplikasi <span>→</span>", "Open App <span>→</span>", "アプリを開く <span>→</span>"],
+      "apps.partadsBadge": ["✦ Editor Partitur", "✦ Score Editor", "✦ 楽譜エディタ"],
+      "apps.partadsTitle": ["Partads — Notasi Angka", "Partads — Numbered Notation", "Partads — 数字譜エディタ"],
+      "apps.partadsDesc": ["Aplikasi penyusun dan penulis partitur musik berbasis notasi angka untuk memudahkan guru, pelatih, dan arranger menyiapkan materi lagu angklung.", "A numbered-notation music score editor that makes it easy for teachers, instructors, and arrangers to prepare angklung song materials.", "教師や指導者、アレンジャーがアンクルン用の楽曲教材を簡単に作成・編集できる数字譜ベースの楽譜作成アプリです。"],
+      "apps.partadsTag1": ["Tulis Notasi Angka", "Write Numbered Notation", "数字譜の入力"],
+      "apps.partadsTag2": ["Aransemen Lagu", "Song Arrangement", "楽曲アレンジ"],
+      "apps.partadsTag3": ["Materi Latihan", "Practice Materials", "練習用教材"],
+      "apps.partadsBtn": ["Buka Partads <span>→</span>", "Open Partads <span>→</span>", "Partadsを開く <span>→</span>"],
       "about.quote": ["Setiap orang berhak merasakan kebersamaan, ekspresi, dan kegembiraan melalui musik.", "Everyone deserves to experience connection, expression, and joy through music.", "誰もが音楽を通じて、つながりや表現する喜びを感じられるべきです。"],
       "about.motto": ["— Semangat GALUNG: Musik Tanpa Batas", "— The spirit of GALUNG: Music Without Limits", "— GALUNGの想い：音楽に境界はない"],
       "about.label": ["Tentang GALUNG", "About GALUNG", "GALUNGについて"],
@@ -1756,6 +2030,7 @@
       "contact.whatsappMessage": ["Halo Ardian, saya tertarik untuk berdiskusi tentang kolaborasi dengan GALUNG.", "Hello Ardian, I would like to discuss a collaboration with GALUNG.", "アルディアンさん、こんにちは。GALUNGとの連携について相談したいです。"],
       "footer.description": ["Inovasi pembelajaran angklung berbasis visual untuk memperluas akses musik, kolaborasi, dan pelestarian budaya Indonesia.", "A visual-based angklung learning innovation that expands access to music, collaboration, and the preservation of Indonesian culture.", "視覚を活用したアンクルン学習の取り組みを通じて、音楽への参加、協働、インドネシア文化の継承を広げます。"],
       "footer.navigation": ["Navigasi", "Navigation", "ナビゲーション"],
+      "footer.apps": ["Aplikasi Web", "Web Apps", "Webアプリ"],
       "footer.collaborate": ["Kolaborasi", "Collaborate", "連携"],
       "footer.email": ["Email", "Email", "メール"],
       "footer.copyright": ["© 2026 Ardian Sumarwan — GALUNG (Gawang Angklung).", "© 2026 Ardian Sumarwan — GALUNG (Angklung Frame).", "© 2026 アルディアン・スマルワン — GALUNG（アンクルン・フレーム）。"],
