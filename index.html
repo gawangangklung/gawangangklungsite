@@ -307,13 +307,10 @@
       align-items: center;
       justify-content: center;
       gap: 9px;
-      border: 0;
       border-radius: 999px;
       padding: 14px 21px;
-      font: inherit;
       font-size: 0.94rem;
       font-weight: 800;
-      cursor: pointer;
       transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
     }
 
@@ -337,24 +334,6 @@
       background: var(--teal);
       color: var(--navy);
       box-shadow: 0 12px 24px rgba(31, 199, 182, 0.22);
-    }
-
-    .button-sm {
-      padding: 9px 15px;
-      font-size: 0.84rem;
-    }
-
-    .button-danger-ghost {
-      padding: 9px 13px;
-      font-size: 0.82rem;
-      background: rgba(248, 113, 113, 0.12);
-      border: 1px solid rgba(248, 113, 113, 0.3);
-      color: #fca5a5;
-    }
-
-    .button-danger-ghost:hover {
-      background: rgba(239, 68, 68, 0.22);
-      color: #ffffff;
     }
 
     .hero-note {
@@ -719,144 +698,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       padding-top: 20px;
       border-top: 1px solid var(--line);
-    }
-
-    .app-portal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
     }
 
     .app-file-hint {
       color: var(--muted);
       font-size: 0.8rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    /* Saved Partads Projects Panel */
-    .saved-projects-panel {
-      margin-top: 44px;
-      padding: 32px;
-      border-radius: 28px;
-      background: rgba(6, 19, 33, 0.65);
-      border: 1px solid rgba(31, 199, 182, 0.25);
-      box-shadow: var(--shadow);
-    }
-
-    .saved-projects-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin-bottom: 24px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .saved-projects-title {
-      color: var(--white);
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .saved-projects-sub {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 4px;
-    }
-
-    .saved-projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .saved-project-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 22px;
-      border-radius: 20px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .saved-project-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(31, 199, 182, 0.5);
-    }
-
-    .saved-project-title {
-      color: var(--white);
-      font-size: 1.12rem;
-      font-weight: 800;
-      line-height: 1.3;
-      margin-bottom: 4px;
-      word-break: break-word;
-    }
-
-    .saved-project-subtitle {
-      color: var(--gold-soft);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .saved-project-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .saved-project-meta span {
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: rgba(31, 199, 182, 0.12);
-      border: 1px solid rgba(31, 199, 182, 0.24);
-      color: #8bf5ea;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .saved-project-date {
-      color: var(--muted);
-      font-size: 0.78rem;
-      margin-bottom: 16px;
-    }
-
-    .saved-project-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-
-    .saved-projects-empty {
-      padding: 32px 20px;
-      text-align: center;
-      border-radius: 20px;
-      border: 1px dashed rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.02);
-      color: var(--muted);
-    }
-
-    .saved-projects-empty p {
-      max-width: 480px;
-      margin: 0 auto 16px;
-      font-size: 0.94rem;
     }
 
     /* Intro */
@@ -1370,8 +1220,7 @@
 
       .stats-grid,
       .feature-grid,
-      .impact-grid,
-      .saved-projects-grid {
+      .impact-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
@@ -1420,18 +1269,15 @@
       .feature-grid,
       .impact-grid,
       .founder-list,
-      .footer-grid,
-      .saved-projects-grid {
+      .footer-grid {
         grid-template-columns: 1fr;
       }
 
-      .app-portal-card,
-      .saved-projects-panel {
-        padding: 24px;
+      .app-portal-card {
+        padding: 26px;
       }
 
-      .app-portal-footer,
-      .app-portal-actions {
+      .app-portal-footer {
         flex-direction: column;
         align-items: stretch;
       }
@@ -1468,7 +1314,7 @@
 <body>
   <!-- Navigasi -->
   <header class="navbar" id="navbar">
-    <div class="container nav-wrap" id="homeTop">
+    <div class="container nav-wrap">
       <a href="#beranda" class="brand" aria-label="GALUNG Beranda" data-i18n-aria="brand.home">
         <div class="brand-mark">♫</div>
         <div>
@@ -1630,8 +1476,8 @@
             </div>
 
             <div class="app-portal-footer">
-              <span class="app-file-hint">indexgalung.html</span>
-              <a href="indexgalungpa.html" class="button button-primary">
+              <span class="app-file-hint">galungpadaeng.html</span>
+              <a href="indexgalung.html" class="button button-primary">
                 <span data-i18n="apps.padaengBtn">Buka Aplikasi <span>→</span></span>
               </a>
             </div>
@@ -1659,36 +1505,11 @@
 
             <div class="app-portal-footer">
               <span class="app-file-hint">notasiangka.html</span>
-              <div class="app-portal-actions">
-                <a href="notasiangka.html?new=1" class="button button-secondary button-sm">
-                  <span data-i18n="apps.partadsNewBtn">+ Proyek Baru</span>
-                </a>
-                <a href="notasiangka.html" class="button button-teal button-sm">
-                  <span data-i18n="apps.partadsBtn">Buka Partads <span>→</span></span>
-                </a>
-              </div>
+              <a href="notasiangka.html" class="button button-teal">
+                <span data-i18n="apps.partadsBtn">Buka Partads <span>→</span></span>
+              </a>
             </div>
           </article>
-        </div>
-
-        <!-- Daftar Proyek Partads yang Tersimpan di Browser -->
-        <div class="saved-projects-panel" id="savedProjectsPanel">
-          <div class="saved-projects-header">
-            <div>
-              <h3 class="saved-projects-title">
-                <span>🎼</span>
-                <span data-i18n="projects.heading">Proyek Partads Tersimpan di Browser</span>
-              </h3>
-              <p class="saved-projects-sub" data-i18n="projects.subheading">
-                Partitur yang Anda simpan dari editor Partads otomatis muncul di sini dan dapat dibuka kembali kapan saja.
-              </p>
-            </div>
-            <a href="notasiangka.html?new=1" class="button button-teal button-sm">
-              <span data-i18n="projects.createNew">+ Buat Partitur Baru</span>
-            </a>
-          </div>
-
-          <div id="savedProjectsContainer"></div>
         </div>
       </div>
     </section>
@@ -2060,9 +1881,8 @@
         <div>
           <h3 class="footer-title" data-i18n="footer.apps">Aplikasi Web</h3>
           <div class="footer-links">
-            <a href="galungpadaeng.html" data-i18n="apps.padaengTitle">GALUNG Padaeng</a>
+            <a href="indexgalung.html" data-i18n="apps.padaengTitle">GALUNG Padaeng</a>
             <a href="notasiangka.html" data-i18n="apps.partadsTitle">Partads — Notasi Angka</a>
-            <a href="notasiangka.html?new=1" data-i18n="projects.createNew">+ Buat Partitur Baru</a>
           </div>
         </div>
 
@@ -2089,7 +1909,6 @@
     const menuButton = document.getElementById("menuButton");
     const navLinks = document.getElementById("navLinks");
     const languageSelect = document.getElementById("languageSelect");
-    const PROJECTS_STORAGE_KEY = "abimantra.projects.v1";
 
     const translations = {
       "meta.title": [
@@ -2142,18 +1961,7 @@
       "apps.partadsTag1": ["Tulis Notasi Angka", "Write Numbered Notation", "数字譜の入力"],
       "apps.partadsTag2": ["Aransemen Lagu", "Song Arrangement", "楽曲アレンジ"],
       "apps.partadsTag3": ["Materi Latihan", "Practice Materials", "練習用教材"],
-      "apps.partadsNewBtn": ["+ Proyek Baru", "+ New Project", "+ 新規プロジェクト"],
       "apps.partadsBtn": ["Buka Partads <span>→</span>", "Open Partads <span>→</span>", "Partadsを開く <span>→</span>"],
-      "projects.heading": ["Proyek Partads Tersimpan di Browser", "Saved Partads Projects in Browser", "ブラウザに保存されたPartadsプロジェクト"],
-      "projects.subheading": ["Partitur yang Anda simpan dari editor Partads otomatis muncul di sini dan dapat dibuka kembali kapan saja.", "Scores you save in the Partads editor appear here automatically and can be reopened anytime.", "Partadsエディタで保存した楽譜がここに自動的に表示され、いつでも再度開いて編集できます。"],
-      "projects.createNew": ["+ Buat Partitur Baru", "+ Create New Score", "+ 新しい楽譜を作成"],
-      "projects.emptyText": ["Belum ada proyek partitur yang tersimpan di browser ini. Mulai tulis partitur baru atau buka editor Partads untuk menyimpan karya Anda.", "No score projects are saved in this browser yet. Start writing a new score or open Partads to save your work.", "このブラウザにはまだ保存された楽譜プロジェクトがありません。新しい楽譜を作成するか、Partadsを開いて保存してください。"],
-      "projects.emptyBtn": ["Mulai Tulis Partitur di Partads <span>→</span>", "Start Writing in Partads <span>→</span>", "Partadsで楽譜を書き始める <span>→</span>"],
-      "projects.openBtn": ["Buka Proyek <span>→</span>", "Open Project <span>→</span>", "開く <span>→</span>"],
-      "projects.deleteBtn": ["Hapus", "Delete", "削除"],
-      "projects.barsLabel": ["birama", "bars", "小節"],
-      "projects.updatedLabel": ["Diperbarui:", "Updated:", "更新日時:"],
-      "projects.confirmDelete": ["Hapus proyek \"{title}\" dari penyimpanan browser?", "Delete project \"{title}\" from browser storage?", "プロジェクト「{title}」をブラウザの保存領域から削除しますか？"],
       "about.quote": ["Setiap orang berhak merasakan kebersamaan, ekspresi, dan kegembiraan melalui musik.", "Everyone deserves to experience connection, expression, and joy through music.", "誰もが音楽を通じて、つながりや表現する喜びを感じられるべきです。"],
       "about.motto": ["— Semangat GALUNG: Musik Tanpa Batas", "— The spirit of GALUNG: Music Without Limits", "— GALUNGの想い：音楽に境界はない"],
       "about.label": ["Tentang GALUNG", "About GALUNG", "GALUNGについて"],
@@ -2231,133 +2039,6 @@
 
     const languageIndexes = { id: 0, en: 1, ja: 2 };
 
-    function getActiveLanguage() {
-      const lang = languageSelect.value;
-      return Object.hasOwn(languageIndexes, lang) ? lang : "id";
-    }
-
-    function t(key) {
-      const idx = languageIndexes[getActiveLanguage()];
-      return translations[key]?.[idx] || "";
-    }
-
-    function escapeHtml(text) {
-      return String(text ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function readSavedProjects() {
-      try {
-        const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) return [];
-        return parsed
-          .filter((item) => item && typeof item.id === "string" && item.state)
-          .sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));
-      } catch {
-        return [];
-      }
-    }
-
-    function formatProjectDate(isoString) {
-      if (!isoString) return "-";
-      const date = new Date(isoString);
-      if (Number.isNaN(date.getTime())) return "-";
-      const localeMap = { id: "id-ID", en: "en-US", ja: "ja-JP" };
-      return date.toLocaleString(localeMap[getActiveLanguage()] || "id-ID", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-    }
-
-    function deleteSavedProject(projectId, projectTitle) {
-      const msg = t("projects.confirmDelete").replace("{title}", projectTitle);
-      if (!window.confirm(msg)) return;
-      try {
-        const remaining = readSavedProjects().filter((item) => item.id !== projectId);
-        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(remaining));
-        renderSavedProjects();
-      } catch {
-      }
-    }
-
-    function renderSavedProjects() {
-      const container = document.getElementById("savedProjectsContainer");
-      if (!container) return;
-      const projects = readSavedProjects();
-
-      if (projects.length === 0) {
-        container.innerHTML = `
-          <div class="saved-projects-empty">
-            <p>${t("projects.emptyText")}</p>
-            <a href="notasiangka.html" class="button button-secondary button-sm">
-              <span>${t("projects.emptyBtn")}</span>
-            </a>
-          </div>
-        `;
-        return;
-      }
-
-      const cardsHtml = projects
-        .map((project) => {
-          const st = project.state || {};
-          const rawTitle = (project.title || st.title || "TANPA JUDUL").replace(/^"|"$/g, "");
-          const subtitle = st.subtitle || (st.arranger ? `Arr. ${st.arranger}` : "");
-          const key = escapeHtml(st.key || "C");
-          const bpm = escapeHtml(st.bpm || 90);
-          const birama = escapeHtml(st.birama || "4/4");
-          const barCount = Array.isArray(st.bars) ? st.bars.length : 0;
-          const updatedAt = formatProjectDate(project.updatedAt || project.createdAt);
-          const openHref = `notasiangka.html?project=${encodeURIComponent(project.id)}`;
-
-          return `
-            <article class="saved-project-card">
-              <div>
-                <h4 class="saved-project-title">${escapeHtml(rawTitle)}</h4>
-                ${subtitle ? `<div class="saved-project-subtitle">${escapeHtml(subtitle)}</div>` : ""}
-                <div class="saved-project-meta">
-                  <span>Do = ${key}</span>
-                  <span>♩ = ${bpm}</span>
-                  <span>${birama}</span>
-                  <span>${barCount} ${t("projects.barsLabel")}</span>
-                </div>
-                <div class="saved-project-date">${t("projects.updatedLabel")} ${escapeHtml(updatedAt)}</div>
-              </div>
-              <div class="saved-project-actions">
-                <a href="${openHref}" class="button button-teal button-sm">
-                  <span>${t("projects.openBtn")}</span>
-                </a>
-                <button
-                  type="button"
-                  class="button button-danger-ghost"
-                  data-delete-id="${escapeHtml(project.id)}"
-                  data-delete-title="${escapeHtml(rawTitle)}"
-                >
-                  ${t("projects.deleteBtn")}
-                </button>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-
-      container.innerHTML = `<div class="saved-projects-grid">${cardsHtml}</div>`;
-
-      container.querySelectorAll("[data-delete-id]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          deleteSavedProject(btn.dataset.deleteId, btn.dataset.deleteTitle);
-        });
-      });
-    }
-
     function setLanguage(language) {
       const activeLanguage = Object.hasOwn(languageIndexes, language) ? language : "id";
       const languageIndex = languageIndexes[activeLanguage];
@@ -2391,7 +2072,6 @@
         localStorage.setItem("galung-language", activeLanguage);
       } catch {
       }
-      renderSavedProjects();
     }
 
     languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
@@ -2402,14 +2082,6 @@
     } catch {
     }
     setLanguage(Object.hasOwn(languageIndexes, savedLanguage) ? savedLanguage : "id");
-
-    // Sinkronkan otomatis jika proyek disimpan/diubah dari tab lain
-    window.addEventListener("storage", (event) => {
-      if (event.key === PROJECTS_STORAGE_KEY) {
-        renderSavedProjects();
-      }
-    });
-    window.addEventListener("focus", renderSavedProjects);
 
     window.addEventListener("scroll", () => {
       navbar.classList.toggle("scrolled", window.scrollY > 25);
